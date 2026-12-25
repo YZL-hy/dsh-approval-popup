@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Native approval window",
+    "description": "Asks the model to briefly explain a permission request in the conversation, opens a system-level always-on-top approval window with the same request text and buttons, and plays the Windows 11 notification sound. Falls back to the in-page popup if the native window cannot open or is not answered within 20 seconds."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "dsh-approval-popup",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "System-level always-on-top approval window for DeepSeek Harness, with Windows 11 notification sound.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YZL-hy/dsh-approval-popup.git"
+  },
+  "homepage": "https://github.com/YZL-hy/dsh-approval-popup",
+  "bugs": {
+    "url": "https://github.com/YZL-hy/dsh-approval-popup/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "native/approval-window-simple.ps1",
+    "locale/*.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-approval",
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  }
+}
